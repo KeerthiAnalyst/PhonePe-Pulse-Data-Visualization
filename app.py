@@ -140,39 +140,12 @@ def load_datasets():
 
 
 # Diagnostic information
-st.subheader("Deployment Diagnostics")
-
-st.write("App folder:")
-st.code(str(DATA_FOLDER))
-
-if DATA_FOLDER.exists():
-
-    folder_files = [
-        f.name for f in DATA_FOLDER.iterdir()
-    ]
-
-    st.write("Files in app folder:")
-    st.code(
-        "\n".join(folder_files)
-        if folder_files
-        else "Folder is empty"
-    )
 
 datasets, found_files = load_datasets()
-
-st.write("Supported files detected:")
-st.code(
-    "\n".join(found_files)
-    if found_files
-    else "No CSV or Excel files detected"
-)
 
 if not datasets:
     st.error("No Excel or CSV datasets found.")
     st.stop()
-
-st.success(f"{len(datasets)} datasets loaded successfully!")
-
 
 # ==================================================
 # 5. IDENTIFY DATASETS
