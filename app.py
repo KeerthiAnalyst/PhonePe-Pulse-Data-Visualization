@@ -107,6 +107,11 @@ def load_datasets():
         if not file.is_file():
             continue
 
+        if file.suffix.lower() not in [
+            ".xlsx", ".xls", ".xlsm", ".csv"
+        ]:
+            continue
+
         found_files.append(str(file.relative_to(DATA_FOLDER)))
 
         try:
@@ -134,11 +139,21 @@ def load_datasets():
     return datasets, found_files
 
 
+# Diagnostic information
+st.write("App folder:", str(DATA_FOLDER))
+
+if DATA_FOLDER.exists():
+    st.write(
+        "Files in app folder:",
+        [f.name for f in DATA_FOLDER.iterdir()]
+    )
+
 datasets, found_files = load_datasets()
+
+st.write("Supported files detected:", found_files)
 
 if not datasets:
     st.error("No Excel or CSV datasets found.")
-    st.write(found_files)
     st.stop()
 
 
