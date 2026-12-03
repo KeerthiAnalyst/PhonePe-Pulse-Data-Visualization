@@ -29,6 +29,8 @@ An interactive data analytics project exploring PhonePe digital payment trends a
 
 2. Run the application:
    streamlit run app.py
+   
+🚀 **Live App:** [View PhonePe Pulse Dashboard]([YOUR_STREAMLIT_APP_LINK](https://phonepe-pulse-data-visualization-nngsg9pwqu8fyk6argrzxf.streamlit.app/))
 
 ## Data Period
 2018–2022
