@@ -17,7 +17,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-DATA_FOLDER = Path(r"D:\Downloads\phonepe")
+DATA_FOLDER = Path(__file__).resolve().parent
 
 PURPLE = "#5F259F"
 LIGHT_PURPLE = "#EDE5F6"
